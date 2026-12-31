@@ -111,6 +111,7 @@ class Source:
 
         try:
             r = requests.get(url)
+            r.raise_for_status()
             text = r.text
 
             self._write_cache(path, text)
@@ -156,6 +157,7 @@ class Source:
 
         try:
             r = requests.get(url)
+            r.raise_for_status()
             text = r.text
 
             self._write_cache(path, text)
